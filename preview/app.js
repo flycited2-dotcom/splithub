@@ -47,6 +47,7 @@ wide('selector').onchange=()=>{
 };
 wide('modelSearch').oninput=updateWide;
 function summaryWide(){
+ try {localStorage.previewCart=JSON.stringify(cart.map(p=>[p.id,p.qty]))} catch {}
  const box=wide('selection');
  box.replaceChildren();
  if(!cart.length) box.textContent='Добавьте товары из каталога';
@@ -63,4 +64,28 @@ function summaryWide(){
   box.append(item.name,line);
  }
  wide('subtotal').textContent=cart.reduce((sum,p)=>sum+p.price*p.qty,0).toLocaleString('ru-RU')+' ₽';
+}
+
+window.addEventListener('DOMContentLoaded',()=>{
+const cookieNotice=wide('shCookieBar');
+if(cookieNotice) new ResizeObserver(()=>document.documentElement.style.setProperty('--cookieHeight',cookieNotice.offsetHeight+'px')).observe(cookieNotice);
+
+});
+
+function restoreWideCart(){
+ try {
+  for(const [id,qty] of JSON.parse(localStorage.previewCart||'[]')){
+   const p=findVisibleProduct(id);
+   if(p && Number.isInteger(qty) && qty>0 && qty<=999 && p.stock!=='out'){
+    cart.push({id:p.id,name:p.model,brand:p.brand,price:p.price,brandCode:p.brandCode,group:p.group,qty});
+   }
+  }
+ } catch {}
+}
+function reconcileWideCart(){
+ cart=cart.flatMap(item=>{
+  const p=findVisibleProduct(item.id);
+  return p && p.stock!=='out' ? [{...item,name:p.model,brand:p.brand,price:p.price,group:p.group}] : [];
+ });
+ syncFab();
 }
