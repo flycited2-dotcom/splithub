@@ -3644,6 +3644,85 @@
   "MIDEA MUE-48HRN1-R(A)": {
    "btu": "48",
    "area": 140
+  },
+  "ECOLETTA ECO07AN inv": {
+   "area": 20
+  },
+  "ECOLETTA ECO09AN inv": {
+   "area": 25
+  },
+  "ECOLETTA ECO12AN inv": {
+   "area": 35
+  },
+  "ECOLETTA ECO18AN inv": {
+   "area": 50
+  },
+  "ECOLETTA ECO24AN inv": {
+   "area": 70
+  },
+  "KENTATSU KSGI21HFAN1 on/off": {
+   "area": 20
+  },
+  "KENTATSU KSGI26HFAN1 on/off": {
+   "area": 25
+  },
+  "KENTATSU KSGI35HFAN1 on/off": {
+   "area": 35
+  },
+  "KENTATSU KSGI53HFAN1 on/off": {
+   "area": 50
+  },
+  "KENTATSU KSGI70HFAN1 on/off": {
+   "area": 70
+  },
+  "KENTATSU KSGKU21HFRN1 on/off": {
+   "area": 20
+  },
+  "KENTATSU KSGKU26HFRN1 on/off": {
+   "area": 25
+  },
+  "KENTATSU KSGKU35HFRN1 on/off": {
+   "area": 35
+  },
+  "KENTATSU KSGKU53HFRN1 on/off": {
+   "area": 50
+  },
+  "KENTATSU KSGKU70HFRN1 on/off": {
+   "area": 70
+  },
+  "KENTATSU KSGN105HFAN1 on/off": {
+   "area": 100,
+   "btu": "36"
+  },
+  "MIDEA MSAG4-07HRN8-I on/off": {
+   "area": 20
+  },
+  "MIDEA MSAG4-09HRN8-I on/off": {
+   "area": 25
+  },
+  "MIDEA MSAG4-12HRN8-I on/off": {
+   "area": 35
+  },
+  "MIDEA MSAG4-18HRN8-I on/off": {
+   "area": 50
+  },
+  "MIDEA MSAG4-24HRN8-I on/off": {
+   "area": 70
+  },
+  "MIDEA MSAG4W-07N8C2S-I inv": {
+   "area": 20
+  },
+  "MIDEA MSAG4W-09N8C2S-I inv": {
+   "area": 25
+  },
+  "MIDEA MSAG4W-12N8C2-I inv": {
+   "area": 35
+  },
+  "MIDEA MSAG4W-18N8D0-I inv": {
+   "area": 50
+  },
+  "MIDEA MSAG4W-24N8D0-I inv": {
+   "area": 70
   }
  },
  "MIDEA|EASY on/off": {
@@ -7538,6 +7617,168 @@
   "freon": "R410A",
   "_источники": [
    "ВсеИнструменты.ру (официальный дилер Dahatsu): https://www.vseinstrumenti.ru/product/nastennaya-split-sistema-dahatsu-6-7-kvt-da-24i-12490013/"
+  ]
+ },
+ "ECOLETTA|A inverter": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "Инвертор · Белый корпус · R32",
+  "benefits": [
+   "Инверторная технология",
+   "Белый корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R32",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 4b3d2e17-7073-11f1-af4c-345a601bbc1f"
+  ]
+ },
+ "KENTATSU|ICHI on/off": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "On/Off · Белый корпус · R410A",
+  "benefits": [
+   "Компрессор постоянной производительности",
+   "Белый корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R410A",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 9d928a86-7785-11eb-804c-00155db05a13"
+  ]
+ },
+ "KENTATSU|KUMO on/off": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "On/Off · Белый корпус · R32",
+  "benefits": [
+   "Компрессор постоянной производительности",
+   "Белый корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R32",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 7a530f80-bfcd-11f0-af49-345a601bbc1f"
+  ]
+ },
+ "KENTATSU|NAOMI on/off": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "On/Off · Белый корпус · R410A",
+  "benefits": [
+   "Компрессор постоянной производительности",
+   "Белый корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R410A",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 9d928aa0-7785-11eb-804c-00155db05a13"
+  ]
+ },
+ "MIDEA|PERSONA R32 on/off": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "On/Off · Чёрный корпус · R32",
+  "benefits": [
+   "Компрессор постоянной производительности",
+   "Чёрный корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R32",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID e88c6e9c-1465-11f0-9296-08f1eae68afa"
+  ]
+ },
+ "MIDEA|PERSONA Wi-Fi inverter": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "Инвертор · Чёрный корпус · R32 · Wi-Fi в комплекте",
+  "benefits": [
+   "Инверторная технология",
+   "Чёрный корпус",
+   "Комплект внутреннего и наружного блоков",
+   "Wi-Fi-модуль в комплекте"
+  ],
+  "compressor": "",
+  "freon": "R32",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 733c0cdf-ca6d-11ee-9293-08f1eae68afa"
+  ]
+ },
+ "DAICHI|ICE": {
+  "descTemplate": "Сплит-система · до {area} м²",
+  "cardBenef": "Завод GREE · On/Off · обогрев до -15°C · R410A",
+  "benefits": [
+   "Обогрев при наружной температуре до -15 °C",
+   "Фильтр предварительной очистки",
+   "Класс энергоэффективности A",
+   "Хладагент R410A"
+  ],
+  "compressor": "",
+  "freon": "R410A"
+ },
+ "MIDEA|PARAMOUNT on/off": {
+  "descTemplate": "Сплит-система · до {area} м²",
+  "cardBenef": "Завод MIDEA · Self-clean · PrimeGuard · Follow Me · Wi-Fi (опция) · R32",
+  "benefits": [
+   "Локальный комфорт Follow Me",
+   "Объемный воздушный поток 3D",
+   "Антикоррозионное покрытие PrimeGuard",
+   "Стабильная работа до 8 °С",
+   "Самоочистка Self-clean™",
+   "Объемный воздушный поток",
+   "Фотокаталитический фильтр",
+   "Wi-Fi (опция)",
+   "Обнаружение утечки хладагента",
+   "2 варианта присоединения трубопровода"
+  ],
+  "compressor": "MIDEA",
+  "freon": "R32"
+ },
+ "MIDEA|UNLIMITED": {
+  "descTemplate": "Сплит-система · до {area} м²",
+  "cardBenef": "Завод MIDEA · Self-clean · PrimeGuard · Follow Me · 3D поток · Wi-Fi (опция) · R32",
+  "benefits": [
+   "Wi-Fi-контроллер (опция)",
+   "Self-clean™",
+   "Теплый пуск",
+   "Широкоугольные жалюзи",
+   "Нагрев до 8 °С",
+   "Объемный воздушный поток 3D",
+   "Локальный комфорт Follow Me",
+   "Антикоррозионное покрытие PrimeGuard",
+   "I-Remote",
+   "Автоматический перезапуск",
+   "Протяженный воздушный поток",
+   "Автоматическое управление скоростью вентилятора",
+   "Автоматическая оттайка инея"
+  ],
+  "compressor": "MIDEA",
+  "freon": "R32"
+ },
+ "MIDEA|PERSONA on/off": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "On/Off · Чёрный корпус",
+  "benefits": [
+   "Чёрный корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R410A",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 0c57c5c6-c7d9-11ed-8070-00155db05a26"
+  ]
+ },
+ "MIDEA|PERSONA inverter": {
+  "descTemplate": "Настенная сплит-система · до {area} м²",
+  "cardBenef": "Инвертор · Чёрный корпус",
+  "benefits": [
+   "Чёрный корпус",
+   "Комплект внутреннего и наружного блоков"
+  ],
+  "compressor": "",
+  "freon": "R32",
+  "_sources": [
+   "Daichi B2B API productparams, 17.12.2026; XML_ID 0c57c576-c7d9-11ed-8070-00155db05a26"
   ]
  }
 }
