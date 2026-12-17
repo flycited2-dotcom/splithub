@@ -1,0 +1,26 @@
+<div id="wide">
+<aside class="side g" id="selector">
+<div class="between"><strong>Подбор</strong><button onclick="resetWide()">Сбросить</button></div>
+<label><input id="available" type="checkbox"> Только в наличии</label>
+<label>Раздел<select id="kind"><option value="">Весь каталог</option><option value="inv">Инверторные</option><option value="onoff">On/Off</option><option value="poluprom">Полупром</option><option value="truba">Медная труба</option><option value="rashod">Расходники</option></select></label>
+<label>Типоразмер<select id="size"><option value="">Все BTU</option><option value="79">7–9</option><option>12</option><option>18</option><option value="2436">24–36</option></select></label>
+<label>Площадь помещения<select id="area"><option value="">Любая площадь</option></select></label>
+<label>Бренд<select id="maker"><option value="">Все бренды</option></select></label>
+<label>Цвет<select id="shade"><option value="">Любой цвет</option><option value="black">Чёрный</option><option value="white">Белый</option></select></label>
+<button class="action" onclick="toggleWide(false);jumpWide()">Показать товары</button>
+</aside>
+<main>
+<div id="lookup"><input type="search" id="modelSearch" aria-label="Поиск по модели, серии или бренду" placeholder="Поиск по модели, серии или бренду"><button onclick="toggleWide()" id="moreFilters">Фильтры</button></div>
+<div class="demo">Тестовая версия · Используйте вымышленные данные. Заявки остаются здесь.</div>
+<!-- storefront -->
+</main>
+<aside class="side g" id="summary">
+<strong>Ваша заявка</strong><div id="selection"></div>
+<div class="between">Итого <strong id="subtotal"></strong></div>
+<button class="action" onclick="openD()">Открыть заявку</button>
+<h3>Для монтажа</h3>
+<button onclick="goFilter('truba')">+ Медная труба</button>
+<button onclick="goFilter('r_kron')">+ Кронштейны</button>
+<button onclick="goFilter('r_drain')">+ Дренаж</button>
+<button onclick="goFilter('rashod')">Все расходники →</button>
+</aside></div>
