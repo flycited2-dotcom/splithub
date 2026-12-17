@@ -1088,6 +1088,13 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .ppol-all:hover{background:rgba(245,158,11,.2)}
 .ppol-close{width:100%;padding:10px;border:none;background:none;color:var(--text3);font-size:0.8rem;cursor:pointer;border-radius:10px;font-family:'Inter',sans-serif;transition:color .15s}
 .ppol-close:hover{color:var(--text)}
+
+#scrollTop{left:auto!important;right:max(20px,env(safe-area-inset-right),calc(50% - 546px))}
+body:has(.fab.on) #scrollTop{bottom:calc(148px + env(safe-area-inset-bottom))!important}
+@media(prefers-reduced-motion:no-preference){
+  #scrollTop.on::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #2a7fff;pointer-events:none;animation:topRing 10s infinite ease-out}
+  @keyframes topRing{0%{opacity:.85;transform:scale(1)}12%,100%{opacity:0;transform:scale(1.46)}}
+}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
