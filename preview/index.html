@@ -1,14 +1,26 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>СплитХаб · Тестовый каталог</title>
 <link rel="stylesheet" href="style.css">
-<header><div class="bar"><strong>Сплит<span>Хаб</span> <small>ТЕСТ</small></strong><input id="query" type="search" placeholder="Поиск по модели, серии или бренду" aria-label="Поиск по каталогу"><button id="review">Заявка <b id="count">0</b></button></div></header>
+<nav class="contacts">    <a href="tel:+79785991369" class="nav-ph call">&#128222; +7 978 599-13-69</a>    <a href="https://t.me/Byttehopt" class="nav-ph tg" target="_blank">&#9992; +7 990 002-22-30</a>    <a href="https://t.me/Byttehopt" class="nav-ph tg" target="_blank">&#9992; +7 990 217-03-15</a>    <a href="https://t.me/tsarev_simf" class="nav-ph tg" target="_blank">&#9992; +7 978 839-40-42</a><a href="https://splithub.ru/app/">Приложение</a><button data-account="Регистрация">Регистрация</button><button data-account="Войти">Войти</button></nav><header><div class="bar"><strong>Сплит<span>Хаб</span> <small>ТЕСТ</small></strong><input id="query" type="search" placeholder="Поиск по модели, серии или бренду" aria-label="Поиск по каталогу"><button id="review">Заявка <b id="count">0</b></button></div></header>
 <main><aside id="filters"><div class="row"><h2>Подбор</h2><button class="link reset">Сбросить</button></div>
 <label><input type="checkbox" id="stock"> Только в наличии</label>
 <label>Раздел<select id="category"><option value="">Весь каталог</option></select></label>
-<label>Площадь помещения<select id="area"><option value="">Любая площадь</option></select></label>
+<label>Типоразмер<select id="size"><option value="">Все BTU</option></select></label><label>Площадь помещения<select id="area"><option value="">Любая площадь</option></select></label>
 <label>Бренд<select id="brand"><option value="">Все бренды</option></select></label>
 <label>Цвет<select id="color"><option value="">Любой цвет</option><option value="white">Белый</option><option value="black">Чёрный</option></select></label>
 <button id="apply">Показать товары</button></aside>
-<section><div class="row"><h1>Каталог</h1><button id="toggle">Фильтры</button><small id="found"></small></div><div id="list"></div></section>
+<section><div id="menu">
+<div class="headline"><h2>Кондиционеры оптом для монтажников в Симферополе</h2><button id="price">↓ Загрузить прайс</button></div>
+<nav class="brands">
+    <a target="_blank" rel="noopener" href="https://splithub.ru/ultima-comfort/">ULTIMA COMFORT</a>
+    <a target="_blank" rel="noopener" href="https://splithub.ru/xigma/">XIGMA</a>
+    <a target="_blank" rel="noopener" href="https://splithub.ru/eurohoff/">Eurohoff</a>
+    <a target="_blank" rel="noopener" href="https://splithub.ru/daichi/">DAICHI</a>
+    <a target="_blank" rel="noopener" href="https://splithub.ru/mednaya-truba/">Медная труба</a>
+    <a target="_blank" rel="noopener" href="https://splithub.ru/articles/">Статьи</a>
+  </nav>
+<div class="promo"><a href="https://splithub.ru/app/" target="_blank" rel="noopener">Установить приложение СплитХаб →</a><button id="estimate">Создать смету для клиента →</button></div>
+<div id="quick"><button data-pick="">Весь каталог</button></div>
+<div id="tiles"></div></div><div class="row" id="results"><h1>Каталог</h1><button id="toggle">Фильтры</button><small id="found"></small></div><div id="list"></div></section>
 <aside id="basket"><h2>Ваша заявка</h2><div id="items"></div><div class="row">Итого <strong id="sum"></strong></div><button id="open">Открыть заявку</button><h3>Для монтажа</h3><div id="extras"></div><p>Тестовая версия. Заявки не отправляются.</p></aside></main>
 <dialog><button id="close" aria-label="Закрыть">×</button><div id="inside"></div></dialog>
 <button id="up" hidden>↑ Наверх</button>

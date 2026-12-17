@@ -2,3 +2,24 @@
 @media(max-width:1250px){main,.bar{grid-template-columns:195px minmax(0,1fr) 213px;gap:12px;padding:12px}.grid{gap:8px}}
 @media(max-width:1100px){#basket{display:none}main,.bar{grid-template-columns:190px minmax(0,1fr)}.bar{grid-template-columns:180px 1fr 120px}}
 @media(max-width:890px){main{display:block}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}#filters{display:none;position:fixed;inset:113px 10px auto;max-height:calc(100dvh - 130px);z-index:4;box-shadow:0 10px 50px #12284955}#filters.show,#toggle,#apply{display:block}.bar{grid-template-columns:1fr 106px;gap:8px;padding:8px 12px}#query{grid-row:2;grid-column:span 2;font-size:16px}.bar strong{font-size:21px}article{padding:0 9px 9px;font-size:12px}article img{width:calc(100% + 18px);margin:0 -9px 9px}h1{font-size:20px}#up{font-size:12px}dialog{padding:16px}}
+
+.contacts,.brands,.headline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.contacts{justify-content:center;padding:7px;background:#f8faff}
+nav a,nav button,.promo a{text-decoration:none;color:#243757;background:#fff;border:1px solid #dfe5ee;padding:6px 11px;font-size:12px;font-weight:bold;border-radius:12px}
+.tg{color:#0579b9}
+.headline{justify-content:space-between}
+#price{background:#80dfd3}
+.brands{margin:12px 0}
+.promo,#quick,#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.promo{grid-template-columns:1fr 1fr}
+.promo a,.promo button{display:grid;place-items:center;background:#cbeedc;text-align:center;padding:14px;font-size:14px}
+.promo button{background:#d7deff;color:#203d97}
+#quick button{background:white;color:#243757;border:1px solid #dae2ef;font-size:13px;padding:10px 4px}
+#quick .reset{grid-column:1/-1;background:#ffab18}
+#quick .inv{background:#ffe5ef;color:#97224c;border-color:#ffc1db}
+#quick .black{background:#343947;color:white}
+#quick .black,#quick .pac{grid-column:span 2}
+#tiles button{background-size:cover;background-position:center;height:98px;color:white;display:grid;align-items:end;text-shadow:0 1px 5px #000}
+#results{scroll-margin-top:85px}
+@media(max-width:890px){#quick,#tiles{grid-template-columns:1fr 1fr}#quick .black,#quick .pac{grid-column:auto}.contacts{justify-content:start;flex-wrap:nowrap;white-space:nowrap;overflow:auto}.headline h2{font-size:16px}.promo a,.promo button{font-size:12px;padding:10px}#results{scroll-margin-top:125px}}
+@media print{body>*:not(dialog),dialog button{display:none!important}dialog[open]{position:static;max-height:none;overflow:visible;width:100%;border:none}dialog::backdrop{background:white}}

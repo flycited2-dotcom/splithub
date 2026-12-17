@@ -24,11 +24,18 @@ function group(rows,key){
  }
  return map;
 }
-function render(){
+const sizes={'7–9':[1,10],'12':[11,14],'18':[15,21],'24–36':[22,99]};
+for(const k of ['7–9','12','18','24–36']) $('size').add(new Option(k+' BTU',k));
+$('category').add(new Option('Весь полупром','pac'));
+function matches(p){
+ const cat=$('category').value, range=sizes[$('size').value], n=parseInt(p.btu,10);
+ return (!cat||(cat==='pac'?p.group.startsWith('pac'):p.group===cat))&&(!range||(n>=range[0]&&n<=range[1]));
+}
+function render(move=true){
  const terms=$('query').value.split(/\s+/).map(norm);
  const rows=PRODUCTS.filter(p=>
   (!$('stock').checked||p.stock==='in_stock')&&
-  (!$('category').value||p.group===$('category').value)&&
+  matches(p)&&
   ['area','color','brand'].every(k=>!$(k).value||String(p[k])===$(k).value)&&
   terms.every(t=>norm([p.brand,p.series,p.model,p.sku].join(' ')).includes(t)));
  $('found').textContent='Найдено '+rows.length;
@@ -47,7 +54,7 @@ function render(){
   }
  }
  $('list').innerHTML=html||'<p>Совпадений нет. Попробуйте другую модель.</p><button class="reset">Сбросить фильтры</button>';
- window.scrollTo(0,0);
+ if(move) $('results').scrollIntoView();
 }
 const extras=['Медная труба','Кронштейны','Дренаж','Ленты и изолента'].filter((s,i)=>!i||unique('brand').includes(s)).map(s=>'<button data-extra="'+s+'">+ '+s+'</button>').join('<br>');
 $('extras').innerHTML=extras.replaceAll('<br>','');
@@ -91,7 +98,7 @@ document.addEventListener('click',e=>{
  else if(d.extra||b?.classList.contains('reset')){
   dialog.close();
   $('stock').checked=false;
-  for(const k of ['query','category','area','brand','color']) $(k).value='';
+  for(const k of ['query','category','size','area','brand','color']) $(k).value='';
   if(d.extra==='Медная труба') $('category').value='truba';
   else if(d.extra){$('category').value='rashod';$('brand').value=d.extra}
   render();
@@ -104,5 +111,61 @@ $('apply').onclick=()=>$('filters').classList.remove('show');
 $('filters').onchange=$('query').oninput=render;
 $('up').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 window.onscroll=()=>$('up').hidden=scrollY<500;
-render();
+render(false);
 basket();
+
+function shortcut(parent,title,cat,size='',brand='',color='',img=''){
+ const btn=document.createElement('button');
+ btn.textContent=title;
+ btn.className=color||cat;
+ if(img) btn.style.backgroundImage='linear-gradient(transparent 25%,#10182cd9),url('+img+')';
+ btn.onclick=()=>{
+  $('query').value=$('area').value='';
+  $('category').value=cat;
+  $('size').value=size;
+  $('brand').value=brand;
+  $('color').value=color;
+  render();
+ };
+ $(parent).append(btn);
+}
+for(const cat of ['inv','onoff']){
+ for(const size of ['7–9','12','18','24–36']) shortcut('quick',(cat==='inv'?'❄ Инвертор ':'On/Off ')+size,cat,size);
+}
+for(const cat of ['truba','rashod']) shortcut('quick',names[cat],cat);
+for(const label of ['Дренаж','Кронштейны']) shortcut('quick',label,'rashod','',label);
+shortcut('quick','Полупром','pac');
+shortcut('quick','Чёрные сплиты','','','','black');
+for(const cat of ['inv','onoff','truba','pac']) shortcut('tiles',names[cat]||'Полупром',cat,'','','',cat==='pac'?'poluprom.webp':'cat-'+cat+'.jpg');
+$('quick').firstElementChild.className='reset';
+for(const b of document.querySelectorAll('[data-account]')) b.onclick=()=>{
+ $('inside').innerHTML='<h2>'+b.dataset.account+'</h2><p>На splithub.ru нажмите «'+b.dataset.account+'» в шапке. Тестовая заявка останется здесь.</p><a target="_blank" rel="noopener" href="https://splithub.ru/">Перейти на основной сайт →</a>';
+ dialog.showModal();
+};
+$('price').onclick=()=>{
+ const rows=[['Бренд','Модель','Серия','Цена, ₽','Наличие'],...PRODUCTS.map(p=>[p.brand,p.model,p.series,p.price,p.stockLabel])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(';')).join('\r\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));
+ a.download='SplitHub-test.csv';
+ a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+};
+$('estimate').onclick=()=>{
+ $('inside').innerHTML='<h2>Смета для клиента</h2>';
+ if(!cart.size) $('inside').innerHTML+='<p>Сначала добавьте товары в заявку.</p><button id="choose">К каталогу</button>';
+ else {
+  let total=0;
+  for(const [id,q] of cart){
+   const p=byId.get(id);
+   total+=q*p.price;
+   $('inside').innerHTML+='<div class="line">'+esc(p.model)+' × '+q+' · '+money(q*p.price)+'</div>';
+  }
+  $('inside').innerHTML+='<label>Работы, ₽ <input type="number" min="0" value="0" id="labor"></label><h3 id="cost"></h3><button id="pdf">Печать / PDF</button>';
+  $('labor').oninput=()=>$('cost').textContent='Итого '+money(total+Math.max(0,Number($('labor').value)));
+  $('labor').oninput();
+  $('pdf').onclick=()=>window.print();
+ }
+ if($('choose')) $('choose').onclick=()=>{dialog.close();$('results').scrollIntoView()};
+ dialog.showModal();
+};
